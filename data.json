@@ -3,7 +3,7 @@
   "kakaoUrl": "https://open.kakao.com/o/srR12Fvi",
   "formUrl": "",
   "notice": "• 공석 발생 시 트위터(X)에 실시간 공지 후 선착순으로 추가 접수를 진행합니다.\n• 카카오톡 개인 메시지를 통한 별도의 대기 예약은 받지 않습니다.",
-  "updatedAt": "11/29 18:16 업데이트",
+  "updatedAt": "11/30 20:54 업데이트",
   "concerts": [
     {
       "id": "c3",
@@ -21,8 +21,10 @@
       "searchAliases": "엔시티 위시, NCT WISH",
       "platform": "멜론티켓",
       "rounds": "1회차",
-      "presale": "wait",
+      "presale": "pending",
       "general": "pending",
+      "presaleOpensAt": "2026-11-30T21:00",
+      "generalOpensAt": "",
       "note": "추가예매 선예매 마감, 공석 발생 시 트위터에 공지"
     },
     {
