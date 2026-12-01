@@ -38,18 +38,6 @@
       "presaleOpensAt": "2026-12-01T18:00",
       "generalOpensAt": "",
       "note": "상세예매 페이지 확인 후, 6시 모집 예정"
-    },
-    {
-      "id": "c3",
-      "title": "TAEYEON CONCERT - F.L.Y. in Seoul",
-      "searchAliases": "태연, TAEYEON",
-      "platform": "멜론티켓",
-      "rounds": "1회차 · 2회차 · 3회차",
-      "presale": "closed",
-      "general": "closed",
-      "presaleOpensAt": "",
-      "generalOpensAt": "",
-      "note": "선예매 마감, 공석 발생 시 트위터에 공지"
     }
   ]
 }
