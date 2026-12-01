@@ -3,20 +3,8 @@
   "kakaoUrl": "https://open.kakao.com/o/srR12Fvi",
   "formUrl": "",
   "notice": "• 공석 발생 시 트위터(X)에 실시간 공지 후 선착순으로 추가 접수를 진행합니다.\n• 카카오톡 개인 메시지를 통한 별도의 대기 예약은 받지 않습니다.",
-  "updatedAt": "12/1 17:12 업데이트",
+  "updatedAt": "12/1 23:39 업데이트",
   "concerts": [
-    {
-      "id": "c3",
-      "title": "TAEYEON CONCERT - F.L.Y. in Seoul",
-      "searchAliases": "태연, TAEYEON",
-      "platform": "멜론티켓",
-      "rounds": "1회차 · 2회차 · 3회차",
-      "presale": "closed",
-      "general": "pending",
-      "presaleOpensAt": "",
-      "generalOpensAt": "",
-      "note": "선예매 마감, 공석 발생 시 트위터에 공지"
-    },
     {
       "id": "c_1795677501282",
       "title": "NCT WISH 2nd CONCERT TOUR ‘INTO THE WISH : Face Our WISH’ IN SEOUL 추가회차",
@@ -45,11 +33,23 @@
       "searchAliases": "스트레이 키즈, 스키즈, Stray Kids, SKZ",
       "platform": "예매처 확인 중",
       "rounds": "1회차 · 2회차",
-      "presale": "pending",
+      "presale": "open",
       "general": "pending",
       "presaleOpensAt": "2026-12-01T18:00",
       "generalOpensAt": "",
       "note": "상세예매 페이지 확인 후, 6시 모집 예정"
+    },
+    {
+      "id": "c3",
+      "title": "TAEYEON CONCERT - F.L.Y. in Seoul",
+      "searchAliases": "태연, TAEYEON",
+      "platform": "멜론티켓",
+      "rounds": "1회차 · 2회차 · 3회차",
+      "presale": "closed",
+      "general": "closed",
+      "presaleOpensAt": "",
+      "generalOpensAt": "",
+      "note": "선예매 마감, 공석 발생 시 트위터에 공지"
     }
   ]
 }
