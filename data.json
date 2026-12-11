@@ -3,7 +3,7 @@
   "kakaoUrl": "https://open.kakao.com/o/srR12Fvi",
   "formUrl": "",
   "notice": "• 공석 발생 시 트위터(X)에 실시간 공지 후 선착순으로 추가 접수를 진행합니다.\n• 카카오톡 개인 메시지를 통한 별도의 대기 예약은 받지 않습니다.",
-  "updatedAt": "12/9 15:30 업데이트",
+  "updatedAt": "12/11 20:47 업데이트",
   "concerts": [
     {
       "id": "c_1796797824314",
@@ -15,7 +15,7 @@
       "general": "pending",
       "presaleOpensAt": "",
       "generalOpensAt": "",
-      "note": "예매처 및 공지오픈 후 모집예정"
+      "note": "상세정보 공개 후 모집예정"
     }
   ]
 }
