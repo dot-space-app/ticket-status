@@ -3,8 +3,20 @@
   "kakaoUrl": "https://open.kakao.com/o/srR12Fvi",
   "formUrl": "",
   "notice": "• 공석 발생 시 트위터(X)에 실시간 공지 후 선착순으로 추가 접수를 진행합니다.\n• 카카오톡 개인 메시지를 통한 별도의 대기 예약은 받지 않습니다.",
-  "updatedAt": "12/11 20:47 업데이트",
+  "updatedAt": "12/18 16:32 업데이트",
   "concerts": [
+    {
+      "id": "c_1797579149498",
+      "title": "2027 ZEROBASEONE WORLD TOUR <INTO THE V>",
+      "searchAliases": "제베원, 제로베이스원",
+      "platform": "멜론티켓",
+      "rounds": "1회차 · 2회차 · 3회차",
+      "presale": "open",
+      "general": "pending",
+      "presaleOpensAt": "",
+      "generalOpensAt": "",
+      "note": ""
+    },
     {
       "id": "c_1796797824314",
       "title": "BOYNEXTDOOR TOUR ‘KNOCK ON Vol.2’ FINAL",
