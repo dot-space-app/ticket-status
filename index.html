@@ -8,78 +8,53 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
     :root {
-      font-family: 'Noto Sans KR', sans-serif;
-      --page: #f5f7fa;
-      --paper: #fff;
-      --ink: #151920;
-      --muted: #536070;
-      --line: #e0e6ee;
-      --accent: #1558c5;
+      font-family: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --ink: #191b1f;
+      --muted: #5b6472;
+      --line: #eceef1;
+      --soft: #f5f6f8;
+      --accent: #0a66f5;
+      --accent-deep: #0052cc;
     }
-    body {
-      -webkit-font-smoothing: antialiased;
-      background: var(--page);
-      color: var(--ink);
-    }
+    body { -webkit-font-smoothing: antialiased; background: #fff; color: var(--ink); word-break: keep-all; }
     button, input, select, textarea { font-family: inherit; }
-    .site-shell { width: min(100%, 70rem); margin-inline: auto; padding-inline: .875rem; }
-    .masthead { background: var(--paper); border-bottom: 1px solid #e9edf2; }
-    .home-link { color: var(--ink); }
-    .home-link:hover { color: var(--accent); }
-    .brand-mark { background: #eaf1fc; color: #184d9c; }
-    .refresh-control { background: #f0f3f7; color: #283d58; }
-    .refresh-control:hover, .contact-control:hover { background: #e7eef8; }
-    .contact-control { color: #234770; }
-    #formLinkBtn[hidden] { display: none; }
-    .shows-toolbar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: .625rem;
-    }
-    .concert-search { grid-column: 1 / -1; }
-    .home-link:focus-visible, .refresh-control:focus-visible, .contact-control:focus-visible,
-    .status-select:focus-visible, .registration-link:focus-visible, .notice-toggle:focus-visible {
-      position: relative;
-      z-index: 1;
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-    .status-select { color: var(--accent); background: #e8f0fc; }
-    .search-field { background: var(--paper); border: 1px solid var(--line); color: var(--ink); }
-    .search-field:focus { border-color: var(--accent); outline: 2px solid #1558c52b; }
-    .notice-card { border-top: 1px solid var(--line); color: #364456; }
-    .concert-card { border: 1px solid var(--line); border-radius: 1.25rem; background: var(--paper); box-shadow: 0 4px 18px #263f5d07; }
-    .concert-bookings { column-gap: .875rem; padding-top: .125rem; border-top: 1px solid #eef1f5; }
-    .booking-column + .booking-column { border-left: 1px solid #eef1f5; }
-    .booking-status-row { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
-    .booking-status[data-status="open"] { color: #087052; }
-    .booking-status[data-status="pending"] { color: #2949a5; }
-    .booking-status[data-status="wait"] { color: #935112; }
-    .booking-status[data-status="closed"], .booking-status[data-status="none"] { color: var(--muted); }
-    .registration-link { color: #fff; background: var(--accent); }
-    .registration-link:hover { background: #1048a6; }
-    .notice-toggle::-webkit-details-marker { display: none; }
-    .notice-toggle:hover { color: var(--accent); }
-    #noticeCard[open] .notice-chevron { transform: rotate(180deg); }
-    @media (max-width: 359px) {
-      .booking-status-row { flex-direction: column; align-items: flex-start; }
-    }
-    @media (max-width: 639px) {
-      .concert-bookings[data-editing="true"] .booking-column + .booking-column {
-        border-left: 0;
-        border-top: 1px solid var(--line);
-        padding-left: 0;
-      }
-    }
-    @media (min-width: 640px) {
-      .site-shell { padding-inline: 2rem; }
+    .site-shell { width: min(100%, 56rem); margin-inline: auto; padding-inline: 1.25rem; }
+    :is(a, button, input, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .contact-control { background: #eff1f4; color: var(--ink); }
+    .contact-control:hover { background: #e3e6eb; }
+    .refresh-control { color: var(--muted); }
+    .refresh-control:hover { color: var(--ink); background: var(--soft); }
+    #formLinkBtn[hidden], #searchBar[hidden] { display: none; }
+    .search-field { background: var(--soft); color: var(--ink); }
+    .search-field::placeholder { color: var(--muted); }
+    .notice-card { background: var(--soft); border-radius: .75rem; padding: .875rem 1rem; }
+
+    .show { display: grid; gap: .875rem; padding-block: 1.5rem; }
+    .show + .show { border-top: 1px solid var(--line); }
+    .show-title { font-size: 1.1875rem; line-height: 1.4; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+    .show[data-ended="true"] .show-title { color: var(--muted); }
+    .booking-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .75rem; padding-block: .3125rem; font-size: .9375rem; }
+    .booking-status { color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .booking-status[data-status="open"] { color: var(--accent); font-weight: 700; }
+    .booking-status[data-status="wait"] { color: #a35200; }
+    .booking-status[data-status="closed"], .booking-status[data-status="none"] { font-weight: 400; }
+    .registration-link { background: var(--accent); color: #fff; }
+    .registration-link:hover { background: var(--accent-deep); }
+
+    /* 관리자 선택 입력 */
+    .round-chip { min-height: 2.75rem; padding: 0 .75rem; border-radius: .75rem; border: 1px solid #e2e8f0; background: #fff; font-size: .875rem; font-weight: 600; color: #475569; }
+    .round-chip:hover { border-color: var(--accent); }
+    .round-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    @media (max-width: 767px) {
+      .show + .show { border-top: 8px solid #f3f4f6; margin-inline: -1.25rem; padding-inline: 1.25rem; }
     }
     @media (min-width: 768px) {
-      .shows-toolbar { grid-template-columns: minmax(0, 1fr) auto minmax(14rem, 26%); }
-      .concert-search { grid-column: auto; }
+      .show { grid-template-columns: minmax(0, 1fr) 18rem; gap: 3rem; padding-block: 2rem; }
+      .show-title { font-size: 1.5rem; line-height: 1.35; }
     }
     .status-dot-pulse {
       animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
@@ -102,48 +77,38 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <header class="masthead">
-    <div class="site-shell flex min-h-[52px] sm:min-h-[60px] items-center justify-between gap-1 sm:gap-2 py-1">
-      <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
-        <a id="homeLink" data-home-link href="./" class="home-link grid h-11 w-9 sm:w-11 shrink-0 place-items-center rounded-xl" aria-label="현황판 첫 화면으로 돌아가기" title="현황판 첫 화면으로 돌아가기">
-          <span class="brand-mark grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-[.7rem]" aria-hidden="true">
-            <i data-lucide="ticket" class="w-5 h-5"></i>
-          </span>
-        </a>
-        <div class="min-w-0">
-          <h1 class="text-sm min-[360px]:text-base sm:text-lg font-bold leading-tight break-keep [overflow-wrap:anywhere]">
-            <a id="headerTitle" data-home-link href="./" class="home-link rounded-md">티켓팅 진행 현황</a>
-          </h1>
-          <p id="lastUpdatedText" class="mt-0.5 text-[10px] sm:text-xs text-[#536070] tabular-nums">실시간 현황 확인</p>
+  <header class="site-shell flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-5 sm:pt-10 pb-3">
+      <div class="min-w-0">
+        <h1 class="text-[22px] sm:text-[28px] font-bold leading-tight tracking-[-.03em] [overflow-wrap:anywhere]">
+          <a id="headerTitle" data-home-link href="./" class="rounded-md">티켓팅 진행 현황</a>
+        </h1>
+        <div class="flex items-center">
+          <p id="lastUpdatedText" class="text-[13px] sm:text-sm text-[#5b6472] tabular-nums">실시간 현황 확인</p>
+          <button id="refreshDataBtn" type="button" class="refresh-control -my-1.5 grid h-11 w-11 place-items-center rounded-full transition-colors" aria-label="새로고침" title="최신 현황 새로고침">
+            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+          </button>
         </div>
       </div>
-      <nav aria-label="접수 및 문의" class="flex max-w-[52%] sm:max-w-none shrink-0 flex-wrap items-center justify-end gap-x-1 gap-y-0.5 sm:gap-x-1.5">
-        <button id="kakaoLinkBtn" type="button" class="contact-control inline-flex min-h-11 items-center justify-center gap-1 px-1.5 sm:px-2 rounded-full text-xs sm:text-sm font-semibold transition-colors">
-          카카오톡 문의 <i data-lucide="arrow-up-right" class="hidden min-[360px]:block w-3.5 h-3.5"></i>
-        </button>
-        <button id="formLinkBtn" type="button" hidden class="contact-control inline-flex min-h-11 items-center justify-center gap-1 px-2 rounded-full text-xs sm:text-sm font-semibold transition-colors">
+      <nav aria-label="접수 및 문의" class="flex flex-wrap items-center gap-2">
+        <button id="kakaoLinkBtn" type="button" class="contact-control inline-flex min-h-11 items-center justify-center px-4 rounded-[10px] text-sm font-semibold transition-colors">카카오톡 문의</button>
+        <button id="formLinkBtn" type="button" hidden class="contact-control inline-flex min-h-11 items-center justify-center gap-1 px-4 rounded-[10px] text-sm font-semibold transition-colors">
           <i data-lucide="clipboard-list" class="w-4 h-4"></i>
           접수 양식 작성
         </button>
-        <button id="exitAdminHeaderBtn" type="button" class="contact-control hidden min-h-11 items-center gap-1 px-2 rounded-full text-xs font-semibold transition-colors">
+        <button id="exitAdminHeaderBtn" type="button" class="contact-control hidden min-h-11 items-center gap-1 px-4 rounded-[10px] text-sm font-semibold transition-colors">
           <i data-lucide="eye" class="w-3.5 h-3.5"></i>
           고객 화면
         </button>
-        <button id="refreshDataBtn" type="button" class="refresh-control inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 sm:px-3.5 rounded-full text-xs font-semibold transition-colors" aria-label="새로고침" title="최신 현황 새로고침">
-          <i data-lucide="rotate-cw" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">새로고침</span>
-        </button>
       </nav>
-    </div>
   </header>
 
   <!-- Main Content -->
-  <main class="site-shell flex flex-1 flex-col gap-2.5 sm:gap-4 pt-2.5 sm:pt-4 pb-5 sm:pb-8">
+  <main class="site-shell flex flex-1 flex-col gap-3 pt-1 pb-8 sm:pb-12">
     <!-- Admin Mode Banner & Controls (Hidden from regular customers) -->
     <section id="adminToolbar" class="hidden rounded-2xl bg-slate-900 text-white p-4 sm:p-5 shadow-lg space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-500/20 text-blue-300">
             <i data-lucide="shield-check" class="w-4 h-4"></i>
           </span>
           <div>
@@ -155,7 +120,7 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button id="openAddModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-400 text-white transition">
+          <button id="openAddModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-blue-500 hover:bg-blue-400 text-white transition">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
             공연 추가
           </button>
@@ -176,7 +141,7 @@
             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
             미리보기 테스트 모드 (깃허브 키 미연결)
           </span>
-          <button id="openGithubAuthBtn" type="button" class="text-indigo-300 hover:text-indigo-200 underline underline-offset-2 font-semibold">깃허브 키 설정</button>
+          <button id="openGithubAuthBtn" type="button" class="text-blue-300 hover:text-blue-200 underline underline-offset-2 font-semibold">깃허브 키 설정</button>
         </div>
         <div class="flex items-center gap-3">
           <button id="exportHtmlBtn" type="button" class="text-slate-300 hover:text-white underline underline-offset-2 transition">index.html 다운로드</button>
@@ -186,42 +151,24 @@
       </div>
     </section>
 
-    <!-- Summary & Filter Bar -->
-    <section aria-labelledby="concertListTitle" class="shows-toolbar">
-      <h2 id="concertListTitle" class="text-[17px] sm:text-[22px] font-bold tracking-[-.04em]">공연 목록</h2>
-      <div class="relative">
-        <select id="statusFilter" autocomplete="off" aria-label="공연 상태 필터" class="status-select min-h-11 appearance-none cursor-pointer rounded-full pl-3 pr-8 py-2 text-xs sm:text-sm font-semibold">
-          <option value="all">전체 공연</option>
-          <option value="open">접수 가능</option>
-          <option value="pending">접수 대기중</option>
-          <option value="wait">공석 대기</option>
-          <option value="closed">마감</option>
-        </select>
-        <i data-lucide="chevron-down" class="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1558c5]" aria-hidden="true"></i>
-      </div>
-      <div class="concert-search relative w-full">
-        <i data-lucide="search" class="w-4 h-4 text-[#536070] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-        <input id="searchInput" type="text" autocomplete="off" aria-label="아티스트, 공연명, 예매처 검색" placeholder="공연명·아티스트 검색" class="search-field w-full min-h-11 pl-10 pr-12 py-2 rounded-full text-base sm:text-sm placeholder:text-[#606876] transition" />
+    <section class="notice-card" aria-labelledby="noticeTitle">
+      <h2 id="noticeTitle" class="mb-1 text-sm font-bold">접수 전 안내</h2>
+      <p id="noticeText" class="text-sm text-[#4b5563] leading-relaxed whitespace-pre-line"></p>
+      <button id="editNoticeQuickBtn" type="button" class="hidden mt-2 text-xs font-semibold text-[#0a66f5] hover:text-[#0052cc]">공지 수정</button>
+    </section>
+
+    <h2 id="concertListTitle" class="mt-7 sm:mt-10 pb-3 border-b-2 border-[#191b1f] text-lg sm:text-xl font-bold tracking-[-.02em]">공연 목록</h2>
+    <!-- 공연이 많아지면(SEARCH_MIN_CONCERTS) 나타나는 검색창 -->
+    <div id="searchBar" class="relative w-full" hidden>
+        <i data-lucide="search" class="w-4 h-4 text-[#5b6472] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="searchInput" type="text" autocomplete="off" aria-label="아티스트, 공연명, 예매처 검색" placeholder="공연명·아티스트 검색" class="search-field w-full min-h-11 pl-10 pr-12 py-2 rounded-xl text-base sm:text-sm placeholder:text-[#606876] transition" />
         <button id="clearSearchBtn" type="button" aria-label="검색어 지우기" class="hidden absolute right-0 top-0 h-full w-11 place-items-center text-slate-500 hover:text-slate-800">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
-      </div>
-    </section>
-
-    <details id="noticeCard" class="notice-card">
-      <summary class="notice-toggle min-h-11 flex cursor-pointer list-none items-center gap-2 px-1 py-2 text-xs sm:text-sm font-semibold rounded-md">
-        <i data-lucide="info" class="w-4 h-4 text-[#505967]"></i>
-        <span class="flex-1">접수 전 안내</span>
-        <i data-lucide="chevron-down" class="notice-chevron w-4 h-4 text-slate-500 transition-transform"></i>
-      </summary>
-      <div class="px-1 pb-3">
-        <p id="noticeText" class="text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
-        <button id="editNoticeQuickBtn" type="button" class="hidden mt-2 text-xs font-semibold text-indigo-600 hover:text-indigo-800">공지 수정</button>
-      </div>
-    </details>
+    </div>
 
     <!-- Concert List -->
-    <section id="concertList" class="empty:hidden grid gap-2.5 md:grid-cols-2 md:gap-4" aria-live="polite"></section>
+    <section id="concertList" class="empty:hidden -mt-3" aria-labelledby="concertListTitle" aria-live="polite"></section>
 
     <!-- Empty State -->
     <section id="emptyState" class="hidden rounded-2xl bg-white border border-dashed border-slate-300 p-8 text-center" role="status">
@@ -229,15 +176,15 @@
         <i data-lucide="calendar-x" class="w-5 h-5"></i>
       </div>
       <p class="text-sm font-bold text-slate-700">조건에 맞는 공연이 없습니다</p>
-      <p class="text-xs text-slate-500 mt-1">다른 필터를 선택하거나 검색어를 지워보세요.</p>
+      <p class="text-xs text-slate-500 mt-1">검색어를 지워보세요.</p>
     </section>
   </main>
 
   <!-- Footer (Discreet lock button for admin login) -->
-  <footer class="mt-4 border-t border-[#e0e6ee]">
-    <div class="site-shell py-3 flex items-center justify-between gap-2 text-xs text-[#536070]">
+  <footer class="mt-4 border-t border-[#eceef1]">
+    <div class="site-shell py-3 flex items-center justify-between gap-2 text-xs text-[#5b6472]">
       <span>문의는 카카오톡을 이용해 주세요.</span>
-      <button id="footerAdminLockBtn" type="button" class="p-1.5 rounded-lg text-slate-300 hover:text-slate-500 hover:bg-slate-100 transition" title="관리자 로그인">
+      <button id="footerAdminLockBtn" type="button" class="grid h-11 w-11 place-items-center rounded-lg text-[#9aa1ab] hover:text-[#5b6472] transition" title="관리자 로그인">
         <i data-lucide="lock" class="w-3.5 h-3.5"></i>
       </button>
     </div>
@@ -266,17 +213,17 @@
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label for="ghOwnerInput" class="block text-xs font-bold text-slate-700 mb-1">깃허브 아이디</label>
-            <input id="ghOwnerInput" type="text" placeholder="예: myid" class="w-full px-3 py-2 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            <input id="ghOwnerInput" type="text" placeholder="예: myid" class="w-full px-3 py-2 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
           </div>
           <div>
             <label for="ghRepoInput" class="block text-xs font-bold text-slate-700 mb-1">저장소 이름</label>
-            <input id="ghRepoInput" type="text" placeholder="예: ticket-status" class="w-full px-3 py-2 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            <input id="ghRepoInput" type="text" placeholder="예: ticket-status" class="w-full px-3 py-2 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
           </div>
         </div>
 
         <div>
           <label for="ghTokenInput" class="block text-xs font-bold text-slate-700 mb-1">관리자 키 (GitHub Token)</label>
-          <input id="ghTokenInput" type="password" placeholder="github_pat_..." autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          <input id="ghTokenInput" type="password" placeholder="github_pat_..." autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
         </div>
 
         <p id="authErrorMsg" class="hidden text-xs font-semibold text-rose-600"></p>
@@ -304,28 +251,28 @@
 
         <div>
           <label for="inputTitle" class="block text-xs font-bold text-slate-700 mb-1.5">공연명 *</label>
-          <input id="inputTitle" type="text" required placeholder="예: THE BOYZ CONCERT : ZENERATION Ⅲ" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          <input id="inputTitle" type="text" required placeholder="예: THE BOYZ CONCERT : ZENERATION Ⅲ" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
         </div>
         <div>
           <label for="inputSearchAliases" class="block text-xs font-bold text-slate-700 mb-1.5">아티스트 검색어 (선택)</label>
-          <input id="inputSearchAliases" type="text" placeholder="예: 태연, TAEYEON" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          <input id="inputSearchAliases" type="text" placeholder="예: 태연, TAEYEON" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="inputPlatform" class="block text-xs font-bold text-slate-700 mb-1.5">예매처 (선택)</label>
-            <input id="inputPlatform" type="text" placeholder="예: 멜론티켓, 인터파크, YES24" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          </div>
-          <div>
-            <label for="inputRounds" class="block text-xs font-bold text-slate-700 mb-1.5">회차 / 일정 (선택)</label>
-            <input id="inputRounds" type="text" placeholder="예: 1회차 · 2회차 · 3회차" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
-          </div>
+        <div>
+          <label for="pickPlatform" class="block text-xs font-bold text-slate-700 mb-1.5">예매처 (선택)</label>
+          <select id="pickPlatform" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]"></select>
+          <input id="inputPlatform" type="text" aria-label="예매처 직접 입력" placeholder="예매처 이름 입력" class="hidden mt-2 w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
+        </div>
+        <div>
+          <p id="roundsLabel" class="text-xs font-bold text-slate-700 mb-1.5">회차 (여러 개 선택 가능)</p>
+          <div id="pickRounds" role="group" aria-labelledby="roundsLabel" class="flex flex-wrap gap-2"></div>
+          <input id="inputRounds" type="text" aria-label="회차 / 일정 직접 입력" placeholder="예: 1회차 · 2회차 또는 1/10(토) 18시" class="hidden mt-2 w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="inputPresale" class="block text-xs font-bold text-slate-700 mb-1.5">선예매 상태</label>
-            <select id="inputPresale" class="w-full px-3 py-2.5 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+            <select id="inputPresale" class="w-full px-3 py-2.5 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]">
               <option value="open">접수 가능</option>
               <option value="pending">접수 대기중</option>
               <option value="wait">공석 대기</option>
@@ -335,7 +282,7 @@
           </div>
           <div>
             <label for="inputGeneral" class="block text-xs font-bold text-slate-700 mb-1.5">일반예매 상태</label>
-            <select id="inputGeneral" class="w-full px-3 py-2.5 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+            <select id="inputGeneral" class="w-full px-3 py-2.5 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]">
               <option value="open">접수 가능</option>
               <option value="pending">접수 대기중</option>
               <option value="wait">공석 대기</option>
@@ -349,23 +296,24 @@
           <legend class="mb-2 text-xs font-bold text-slate-700">접수 시작 일정 (한국시간, 선택)</legend>
           <div>
             <label for="inputPresaleOpensAt" class="block text-xs text-slate-700 mb-1.5">선예매 접수 시작</label>
-            <input id="inputPresaleOpensAt" type="datetime-local" class="w-full min-h-11 px-3 py-2 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            <input id="inputPresaleOpensAt" type="datetime-local" class="w-full min-h-11 px-3 py-2 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
           </div>
           <div>
             <label for="inputGeneralOpensAt" class="block text-xs text-slate-700 mb-1.5">일반예매 접수 시작</label>
-            <input id="inputGeneralOpensAt" type="datetime-local" class="w-full min-h-11 px-3 py-2 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+            <input id="inputGeneralOpensAt" type="datetime-local" class="w-full min-h-11 px-3 py-2 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
           </div>
           <p class="sm:col-span-2 text-xs text-slate-600">접수 대기 중인 예매에 표시됩니다. 비워두면 일정 미정으로 표시됩니다.</p>
         </fieldset>
 
         <div>
-          <label for="inputNote" class="block text-xs font-bold text-slate-700 mb-1.5">한줄 안내 메모 (선택)</label>
-          <input id="inputNote" type="text" placeholder="예: 선예매 마감, 일반예매 공석 발생 시 트위터 공지" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          <label for="pickNote" class="block text-xs font-bold text-slate-700 mb-1.5">한줄 안내 메모 (선택)</label>
+          <select id="pickNote" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]"></select>
+          <input id="inputNote" type="text" aria-label="안내 메모 직접 입력" placeholder="안내 문구 입력" class="hidden mt-2 w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2">
           <button id="cancelConcertModalBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">취소</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition">적용</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#0a66f5] hover:bg-[#0052cc] transition">적용</button>
         </div>
       </form>
     </div>
@@ -384,27 +332,27 @@
       <form id="settingsForm" class="p-5 overflow-y-auto space-y-4">
         <div>
           <label for="settingSiteTitle" class="block text-xs font-bold text-slate-700 mb-1.5">사이트 제목</label>
-          <input id="settingSiteTitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          <input id="settingSiteTitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
         </div>
 
         <div>
           <label for="settingKakaoUrl" class="block text-xs font-bold text-slate-700 mb-1.5">카카오톡 바로가기 링크 (오픈채팅 / 채널 URL)</label>
-          <input id="settingKakaoUrl" type="url" placeholder="https://open.kakao.com/o/..." class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          <input id="settingKakaoUrl" type="url" placeholder="https://open.kakao.com/o/..." class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
         </div>
 
         <div>
           <label for="settingFormUrl" class="block text-xs font-bold text-slate-700 mb-1.5">접수 양식(구글 폼) 링크 (선택)</label>
-          <input id="settingFormUrl" type="url" placeholder="https://docs.google.com/forms/..." class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          <input id="settingFormUrl" type="url" placeholder="https://docs.google.com/forms/..." class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5]" />
         </div>
 
         <div>
           <label for="settingNotice" class="block text-xs font-bold text-slate-700 mb-1.5">상단 안내 공지 문구</label>
-          <textarea id="settingNotice" rows="4" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 leading-relaxed"></textarea>
+          <textarea id="settingNotice" rows="4" class="w-full px-3.5 py-2.5 rounded-xl text-sm border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0a66f5]/30 focus:border-[#0a66f5] leading-relaxed"></textarea>
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
           <button id="cancelSettingsModalBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">취소</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition">적용</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#0a66f5] hover:bg-[#0052cc] transition">적용</button>
         </div>
       </form>
     </div>
@@ -512,6 +460,7 @@
       }
     };
 
+    const SEARCH_MIN_CONCERTS = 6;
     const STATUS_CYCLE = ["open", "pending", "wait", "closed", "none"];
     const REMOVED_NOTICE_LINES = new Set([
       "접수 전 2단계 인증 해지 여부를 꼭 확인해 주세요.",
@@ -804,10 +753,6 @@
       }
     }
 
-    function concertHasStatus(concert, status) {
-      return concert.presale === status || concert.general === status;
-    }
-
     function renderStatusPill(concertId, field, statusKey) {
       const meta = STATUS_META[statusKey] || STATUS_META.closed;
       const dotHtml = meta.pulse
@@ -817,7 +762,7 @@
       if (isAdmin) {
         return `
           <button type="button" data-action="cycle-status" data-id="${escapeHtml(concertId)}" data-field="${field}"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap border ${meta.badgeClass} hover:ring-2 hover:ring-indigo-400/50 transition cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap border ${meta.badgeClass} hover:ring-2 hover:ring-blue-400/50 transition cursor-pointer"
             title="클릭하여 상태 변경">
             ${dotHtml}
             <span>${meta.label}</span>
@@ -826,24 +771,19 @@
         `;
       }
       return `
-        <span class="booking-status inline-flex items-center gap-1.5 text-xs font-bold whitespace-nowrap" data-status="${escapeHtml(statusKey)}">
-          ${dotHtml}
-          <span>${meta.label}</span>
-        </span>
+        <span class="booking-status" data-status="${escapeHtml(statusKey)}">${meta.label}</span>
       `;
     }
 
     function renderBookingStatus(concertId, booking) {
       const { field, label, status, startsAt } = booking;
       const schedule = startsAt
-        ? `<p class="mt-1.5 text-xs leading-snug text-slate-700">접수 시작 <time datetime="${startsAt.toISOString()}" class="font-semibold break-keep">${REGISTRATION_TIME_FORMAT.format(startsAt)}</time> <span class="sr-only">한국시간</span></p>`
-        : `<p class="mt-1.5 text-xs leading-snug text-slate-600">접수 일정 미정</p>`;
+        ? `<p class="w-full text-right text-[13px] pb-1 leading-snug text-[#5b6472]">접수 시작 <time datetime="${startsAt.toISOString()}" class="font-semibold break-keep">${REGISTRATION_TIME_FORMAT.format(startsAt)}</time> <span class="sr-only">한국시간</span></p>`
+        : `<p class="w-full text-right text-[13px] pb-1 leading-snug text-[#5b6472]">접수 일정 미정</p>`;
       return `
-        <div class="booking-column min-w-0 py-2.5 first:pr-2 last:pl-3 sm:last:pl-4">
-          <div class="booking-status-row">
-            <span class="text-xs font-semibold text-[#505967] whitespace-nowrap">${label}</span>
-            ${renderStatusPill(concertId, field, status)}
-          </div>
+        <div class="booking-row">
+          <span class="text-[#4b5563] whitespace-nowrap">${label}</span>
+          ${renderStatusPill(concertId, field, status)}
           ${status === "pending" ? schedule : ""}
         </div>
       `;
@@ -891,14 +831,12 @@
       document.getElementById("kakaoLinkBtn").title = kakaoUrl || "카카오톡 문의 링크";
       formLinkBtn.title = formUrl || "접수 양식 링크";
 
-      // Filter & Search
-      const activeFilter = statusFilter.value;
+      // Search
+      document.getElementById("searchBar").hidden = state.concerts.length < SEARCH_MIN_CONCERTS && !searchQuery;
       const q = normalizeSearchText(searchQuery);
       const filtered = state.concerts.filter((c) => {
-        const matchesFilter = activeFilter === "all" || concertHasStatus(c, activeFilter);
         const searchableFields = [c.title, c.searchAliases, c.platform, c.rounds, c.note];
-        const matchesSearch = !q || searchableFields.some((value) => normalizeSearchText(value).includes(q));
-        return matchesFilter && matchesSearch;
+        return !q || searchableFields.some((value) => normalizeSearchText(value).includes(q));
       });
 
       const listEl = document.getElementById("concertList");
@@ -916,13 +854,8 @@
             }));
             const openBookings = bookings.filter(({ status }) => status === "open").map(({ label }) => label);
 
-            const metaTags = [];
-            if (c.platform) {
-              metaTags.push(`<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-[#edf3fb] text-[#3f5d82] text-[11px] font-semibold">${escapeHtml(c.platform)}</span>`);
-            }
-            if (c.rounds) {
-              metaTags.push(`<span class="inline-flex items-center gap-1 text-xs text-[#536070]"><i data-lucide="calendar" class="w-3.5 h-3.5"></i>${escapeHtml(c.rounds)}</span>`);
-            }
+            const ended = bookings.every(({ status }) => status === "closed" || status === "none");
+            const metaLine = [c.platform === "미정" ? "예매처 미정" : c.platform, c.rounds].filter(Boolean).map(escapeHtml).join(" · ");
 
             const adminControls = isAdmin
               ? `
@@ -933,7 +866,7 @@
                   <button type="button" data-action="move-down" data-id="${escapeHtml(c.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" title="아래로 이동">
                     <i data-lucide="arrow-down" class="w-4 h-4"></i>
                   </button>
-                  <button type="button" data-action="edit" data-id="${escapeHtml(c.id)}" class="p-1.5 rounded-lg text-indigo-600 hover:bg-indigo-50 transition" title="공연 수정">
+                  <button type="button" data-action="edit" data-id="${escapeHtml(c.id)}" class="p-1.5 rounded-lg text-[#0a66f5] hover:bg-blue-50 transition" title="공연 수정">
                     <i data-lucide="pencil" class="w-4 h-4"></i>
                   </button>
                   <button type="button" data-action="delete" data-id="${escapeHtml(c.id)}" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 transition" title="공연 삭제">
@@ -944,31 +877,24 @@
               : "";
 
             const registrationLink = !isAdmin && openBookings.length && registrationUrl ? `
-              <div class="px-4 pb-4 sm:px-5 sm:pb-5">
-                <a href="${escapeHtml(registrationUrl)}" target="_blank" rel="noopener noreferrer" class="registration-link flex min-h-11 items-center justify-between gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-colors">
+                <a href="${escapeHtml(registrationUrl)}" target="_blank" rel="noopener noreferrer" class="registration-link mt-3 flex min-h-[50px] items-center justify-center px-4 py-2 rounded-xl text-[15px] font-bold transition-colors">
                   ${formUrl ? `${openBookings.join("·")} 접수 양식` : `카카오톡으로 ${openBookings.join("·")} 접수`}
-                  <i data-lucide="arrow-up-right" class="w-4 h-4 shrink-0"></i>
-                </a>
-              </div>` : "";
+                </a>` : "";
 
             return `
-              <article class="concert-card flex min-w-0 flex-col">
-                <div class="flex-1 p-4 sm:p-5">
+              <article class="show" data-ended="${ended}">
+                <div class="min-w-0">
                   <div class="flex flex-wrap items-start justify-between gap-2">
-                    <div class="min-w-0 flex-1 space-y-1.5">
-                      <h3 class="text-[17px] sm:text-[21px] font-bold leading-snug tracking-[-.035em] break-keep [overflow-wrap:anywhere]">${escapeHtml(c.title)}</h3>
-                      ${metaTags.length ? `<div class="flex flex-wrap items-center gap-2">${metaTags.join("")}</div>` : ""}
-                    </div>
+                    <h3 class="show-title min-w-0 flex-1 basis-56">${escapeHtml(c.title)}</h3>
                     ${adminControls}
                   </div>
-
-                  <div class="concert-bookings mt-3 grid ${isAdmin ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2"}" data-editing="${isAdmin}">
-                    ${bookings.map((booking) => renderBookingStatus(c.id, booking)).join("")}
-                  </div>
-
-                  ${c.note ? `<p class="mt-2.5 text-xs text-[#505967] flex items-start gap-1.5 leading-relaxed"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i><span>${escapeHtml(c.note)}</span></p>` : ""}
+                  ${metaLine ? `<p class="mt-1 text-sm sm:text-[15px] text-[#5b6472]">${metaLine}</p>` : ""}
+                  ${c.note ? `<p class="mt-2 text-sm leading-relaxed text-[#4b5563]">${escapeHtml(c.note)}</p>` : ""}
                 </div>
-                ${registrationLink}
+                <div class="min-w-0">
+                  ${bookings.map((booking) => renderBookingStatus(c.id, booking)).join("")}
+                  ${registrationLink}
+                </div>
               </article>
             `;
           })
@@ -1132,9 +1058,6 @@
     document.getElementById("kakaoLinkBtn").addEventListener("click", () => handleChannelClick(state.kakaoUrl, "카카오톡"));
     document.getElementById("formLinkBtn").addEventListener("click", () => handleChannelClick(state.formUrl, "접수 양식"));
 
-    const statusFilter = document.getElementById("statusFilter");
-    statusFilter.addEventListener("change", render);
-
     // Search
     const searchInput = document.getElementById("searchInput");
     const clearSearchBtn = document.getElementById("clearSearchBtn");
@@ -1197,19 +1120,106 @@
       }
     });
 
+    // 관리자 선택 입력: 실제 저장값은 input*에 있고, 선택 목록이 그 값을 채웁니다.
+    const CUSTOM_OPTION = "__custom__";
+    const PLATFORM_OPTIONS = ["미정", "멜론티켓", "NOL 티켓", "YES24 티켓", "티켓링크"];
+    const NOTE_OPTIONS = [
+      "상세정보 공개 후 모집예정",
+      "선예매·일반예매 모두 접수 가능합니다.",
+      "선예매 마감 / 일반예매 접수 가능합니다.",
+      "공석 발생 시 X(트위터) 실시간 공지",
+      "전 회차 접수 마감되었습니다."
+    ];
+    const ROUND_OPTIONS = ["1회차", "2회차", "3회차", "4회차", "5회차", "6회차"];
+
+    function setupPicker(selectId, inputId) {
+      const select = document.getElementById(selectId);
+      const input = document.getElementById(inputId);
+      select.addEventListener("change", () => {
+        const custom = select.value === CUSTOM_OPTION;
+        input.classList.toggle("hidden", !custom);
+        input.value = custom ? "" : select.value;
+        if (custom) input.focus();
+      });
+      // 기본 항목과 다른 공연에서 이미 쓴 값을 함께 보여줍니다.
+      return (value, presets, field) => {
+        const options = [...new Set([...presets, ...state.concerts.map((c) => c[field]), value])].filter(Boolean);
+        select.replaceChildren(
+          new Option("선택 안 함", ""),
+          ...options.map((option) => new Option(option, option)),
+          new Option("직접 입력…", CUSTOM_OPTION)
+        );
+        select.value = value;
+        input.value = value;
+        input.classList.add("hidden");
+      };
+    }
+    const fillPlatformPicker = setupPicker("pickPlatform", "inputPlatform");
+    const fillNotePicker = setupPicker("pickNote", "inputNote");
+
+    const pickRounds = document.getElementById("pickRounds");
+    const inputRounds = document.getElementById("inputRounds");
+    pickRounds.innerHTML = [...ROUND_OPTIONS, "직접 입력"].map((label) =>
+      `<button type="button" class="round-chip" data-round="${label}" aria-pressed="false">${label}</button>`).join("");
+
+    function splitRounds() {
+      return inputRounds.value.split(/[·,]/).map((part) => part.trim()).filter(Boolean);
+    }
+    function syncRoundChips() {
+      const selected = splitRounds();
+      pickRounds.querySelectorAll("[data-round]").forEach((chip) => {
+        const pressed = chip.dataset.round === "직접 입력"
+          ? !inputRounds.classList.contains("hidden")
+          : selected.includes(chip.dataset.round);
+        chip.setAttribute("aria-pressed", String(pressed));
+      });
+    }
+    function fillRoundsPicker(value) {
+      inputRounds.value = value;
+      inputRounds.classList.toggle("hidden", splitRounds().every((part) => ROUND_OPTIONS.includes(part)));
+      syncRoundChips();
+    }
+    pickRounds.addEventListener("click", (e) => {
+      const round = e.target.closest("[data-round]")?.dataset.round;
+      if (!round) return;
+      if (round === "직접 입력") {
+        inputRounds.classList.toggle("hidden");
+        if (inputRounds.classList.contains("hidden")) {
+          inputRounds.value = splitRounds().filter((part) => ROUND_OPTIONS.includes(part)).join(" · ");
+        } else {
+          inputRounds.focus();
+        }
+      } else {
+        const selected = splitRounds();
+        const next = selected.includes(round) ? selected.filter((part) => part !== round) : [...selected, round];
+        inputRounds.value = [
+          ...ROUND_OPTIONS.filter((part) => next.includes(part)),
+          ...next.filter((part) => !ROUND_OPTIONS.includes(part))
+        ].join(" · ");
+      }
+      syncRoundChips();
+    });
+    inputRounds.addEventListener("input", syncRoundChips);
+
+    // 날짜 칸은 어디를 눌러도 달력이 열립니다.
+    ["inputPresaleOpensAt", "inputGeneralOpensAt"].forEach((id) => {
+      const input = document.getElementById(id);
+      input.addEventListener("click", () => { try { input.showPicker(); } catch (e) {} });
+    });
+
     // Concert Add/Edit Modal
     function openConcertModal(concert = null) {
       document.getElementById("concertModalTitle").textContent = concert ? "공연 정보 수정" : "새 공연 추가";
       document.getElementById("editConcertId").value = concert ? concert.id : "";
       document.getElementById("inputTitle").value = concert ? concert.title : "";
       document.getElementById("inputSearchAliases").value = concert?.searchAliases ?? "";
-      document.getElementById("inputPlatform").value = concert ? concert.platform : "";
-      document.getElementById("inputRounds").value = concert ? concert.rounds : "";
+      fillPlatformPicker(concert?.platform ?? "", PLATFORM_OPTIONS, "platform");
+      fillRoundsPicker(concert?.rounds ?? "");
       document.getElementById("inputPresale").value = concert ? concert.presale : "open";
       document.getElementById("inputGeneral").value = concert ? concert.general : "open";
       document.getElementById("inputPresaleOpensAt").value = concert?.presaleOpensAt ?? "";
       document.getElementById("inputGeneralOpensAt").value = concert?.generalOpensAt ?? "";
-      document.getElementById("inputNote").value = concert ? concert.note : "";
+      fillNotePicker(concert?.note ?? "", NOTE_OPTIONS, "note");
       document.getElementById("concertModal").classList.remove("hidden");
     }
 
